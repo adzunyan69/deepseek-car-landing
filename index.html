@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автомобиль</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <main class="page">
+    <div class="stage">
+      <model-viewer id="viewer" alt="Автомобиль"
+        camera-controls disable-pan touch-action="pan-y"
+        interaction-prompt="none" shadow-intensity="1" shadow-softness="0.8"
+        exposure="1" environment-image="neutral" loading="eager"
+        camera-orbit="0deg 75deg 105%"
+        min-camera-orbit="auto 65deg 60%"
+        max-camera-orbit="auto 88deg 150%"
+        interpolation-decay="150"></model-viewer>
+      <div id="progress-bar" class="progress-bar" hidden>
+        <div class="progress-bar__fill"></div>
+      </div>
+      <div id="popup" class="popup" hidden></div>
+    </div>
+  </main>
+
+  <button id="menu-btn" class="menu-btn" aria-label="Меню">
+    <svg class="menu-btn__icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
+      <path fill="currentColor" d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11m-14 0h14a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4a2 2 0 0 1 2-2zm2 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+    </svg>
+  </button>
+  <nav id="menu" class="menu" hidden>
+    <button class="menu__item" data-action="fuel">История заправок</button>
+    <button class="menu__item" data-action="service">История обслуживания</button>
+  </nav>
+
+  <div id="modal-fuel" class="modal" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__content">
+      <button class="modal__close" aria-label="Закрыть">×</button>
+      <h2>История заправок</h2>
+      <div id="fuel-table"></div>
+    </div>
+  </div>
+
+  <div id="modal-service" class="modal" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__content">
+      <button class="modal__close" aria-label="Закрыть">×</button>
+      <h2>История обслуживания</h2>
+      <div id="service-list"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
